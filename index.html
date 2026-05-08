@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLUX | Work that flows with you</title>
+    <!-- Modern Typography: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="theme-focus">
+    <div id="app">
+      <!-- Background Wallpaper Bleed -->
+      <div class="wallpaper"></div>
+      <div class="ambient-glow"></div>
+
+      <!-- Navigation & Gamification Header -->
+      <header class="glass-header">
+        <div class="logo">
+          <h1>FLUX</h1>
+        </div>
+        <div class="gamemaster-status">
+          <div class="health-bar-container">
+            <span class="boss-name">Boss: Project Alpha</span>
+            <div class="health-bar"><div class="health-fill" style="width: 70%"></div></div>
+          </div>
+          <div class="multiplayer-streak">🔥 5 Day Streak</div>
+        </div>
+        <div class="theme-switcher">
+          <button class="theme-btn active" data-theme="theme-focus" title="Focus Morning">🌅</button>
+          <button class="theme-btn" data-theme="theme-deadline" title="Deadline Mode">⚡</button>
+          <button class="theme-btn" data-theme="theme-friday" title="Friday Night">🥂</button>
+        </div>
+      </header>
+
+      <!-- Main Views -->
+      <main class="views-container">
+        <!-- 1. The Pulse (Dashboard) -->
+        <section id="view-pulse" class="view active">
+          <div class="bento-grid">
+            <!-- Urgent Task (Large Tile) -->
+            <div class="bento-tile bento-large tactile-btn urgent" id="task-1">
+              <div class="tile-content">
+                <h2>Urgent: Q3 Budget Report</h2>
+                <p class="summary">Review the latest numbers and submit to Sarah.</p>
+                <div class="micro-animation-area"></div>
+                <button class="complete-btn">Complete</button>
+              </div>
+            </div>
+            
+            <!-- Standard Tasks -->
+            <div class="bento-tile tactile-btn" id="task-2">
+              <div class="tile-content">
+                <h3>Draft Newsletter</h3>
+                <p class="summary">Include new product updates.</p>
+                <button class="complete-btn">Complete</button>
+              </div>
+            </div>
+
+            <div class="bento-tile tactile-btn" id="task-3">
+              <div class="tile-content">
+                <h3>Team Sync</h3>
+                <p class="summary">10:00 AM - Discuss Q4 goals.</p>
+                <button class="complete-btn">Complete</button>
+              </div>
+            </div>
+
+            <!-- Zero-Click Input -->
+            <div class="bento-tile bento-wide zero-click-input">
+              <div class="tile-content">
+                <input type="text" id="nl-input" placeholder="Swipe and speak... (e.g., Remind me to call Sarah...)" />
+                <button id="nl-submit" class="tactile-btn">✨ Generate Task</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Timeline -->
+        <section id="view-timeline" class="view">
+          <div class="timeline-container glass-panel">
+            <h2>Timeline</h2>
+            <div class="timeline-stream">
+              <!-- Timeline items injected by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. The Zenith (Focus Mode) -->
+        <section id="view-zenith" class="view">
+          <div class="zenith-container">
+            <h2 class="zenith-task-title">Q3 Budget Report</h2>
+            <div class="cyber-timer" id="timer-display">25:00</div>
+            <div class="haptic-pulsar"></div>
+            <div class="zenith-controls">
+              <button id="btn-start-focus" class="tactile-btn play-btn">Start Deep Work</button>
+              <button id="btn-exit-focus" class="tactile-btn exit-btn">Exit</button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Empty State (Kinetic Typography) -->
+        <section id="view-empty" class="view">
+          <div class="kinetic-container">
+            <!-- Canvas or CSS generated bubbles will go here -->
+            <h1 class="kinetic-text">ALL DONE</h1>
+            <p>You've defeated today's Boss.</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav glass-panel">
+        <button class="nav-btn active" data-target="view-pulse">Dashboard</button>
+        <button class="nav-btn" data-target="view-timeline">Timeline</button>
+        <button class="nav-btn" data-target="view-zenith">Zenith</button>
+      </nav>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
